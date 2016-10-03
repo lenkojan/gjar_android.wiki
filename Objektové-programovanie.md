@@ -41,5 +41,33 @@ public class Auto{
       .
    }
 ```
+## Dedičnosť
+Dedičnosť je jednou zo základných vlastností OOP. Uplatnuje sa pri vytváraní tried na základe iných, už definovaných tried. Umožnuje znovupoužitie uz napísanej funkčnosti na v rámci inych tried, takzvaných detí (child classes). 
+Ako príklad uvediem triedu PolicajneAuto ktoré bude dediť funkčnosť po triede Auto.
+```java
+// Trieda PolicajneAuto
+// kľúcové slovo extends hovorí že trieda PolicajneAuto preberá funkčnosť po triede Auto
+public class PolicajneAuto extends Auto{
+   // pridanie dátového člena pre uloženie stavu sirény
+   private boolean mSirena;
+   
+   // funkcia na ovládanie sirény
+   public void zmenStavSireny(boolean stav){
+       mSirena = stav;
+   }
+}
+```
+V uvedenom zdrojovom kóde sme si definovali triedu PolicajneAuto ktoré okrem funkčnosti triedy Auto obsahuje aj novú funkciu zmenStavSireny ktorá ovláda sirénu.
+```java
+// Vytvorenie objektu pomocou triedy PolicajneAuto
+PolicajneAuto obj3 = new PolicajneAuto();
+// Zavolanie metody na zapnutie sireny
+obj3.zmenStavSireny(true);
+// Zavolanie metody na otvorenie všetkých okien definovanej v triede Auto
+obj3.otvorOkna();
+```
+
+
+
 
 
