@@ -16,7 +16,7 @@ obj1.otvorOkna();
 ```
 ## Čo je trieda a jej príklad
 Trieda je predpis toho, ako má objekt fungovať, šablóna podľa ktorej sa vytvárajú objekty.
-Obsahuje definíciu dátových členov a metód ktoré bude mať objekt po vytvorení na základe triedy.
+Obsahuje definíciu dátových členov a metód, ktoré bude mať objekt po vytvorení na základe triedy.
 ```java
 // Trieda Auto
 public class Auto{
@@ -42,8 +42,8 @@ public class Auto{
    }
 ```
 ## Dedičnosť
-Dedičnosť je jednou zo základných vlastností OOP. Uplatnuje sa pri vytváraní tried na základe iných, už definovaných tried. Umožnuje znovupoužitie uz napísanej funkčnosti na v rámci inych tried, takzvaných detí (child classes). 
-Ako príklad uvediem triedu PolicajneAuto ktoré bude dediť funkčnosť po triede Auto.
+Dedičnosť je jednou zo základných vlastností OOP. Uplat\uje sa pri vytváraní tried na základe iných, už definovaných tried. Umož\uje znovupoužitie už napísanej funkčnosti v rámci iných tried, takzvaných detí (child classes). 
+Ako príklad uvediem triedu PolicajneAuto, ktoré bude dediť funkčnosť po triede Auto.
 ```java
 // Trieda PolicajneAuto
 // kľúcové slovo extends hovorí že trieda PolicajneAuto preberá funkčnosť po triede Auto
@@ -57,13 +57,13 @@ public class PolicajneAuto extends Auto{
    }
 }
 ```
-V uvedenom zdrojovom kóde sme si definovali triedu PolicajneAuto ktoré okrem funkčnosti triedy Auto obsahuje aj novú funkciu zmenStavSireny ktorá ovláda sirénu.
+V uvedenom zdrojovom kóde sme si definovali triedu PolicajneAuto, ktoré okrem funkčnosti triedy Auto obsahuje aj novú funkciu zmenStavSireny, ktorá ovláda sirénu.
 ```java
 // Vytvorenie objektu pomocou triedy PolicajneAuto
 PolicajneAuto obj3 = new PolicajneAuto();
-// Zavolanie metody na zapnutie sireny
+// Zavolanie metódy na zapnutie sireny
 obj3.zmenStavSireny(true);
-// Zavolanie metody na otvorenie všetkých okien definovanej v triede Auto
+// Zavolanie metódy na otvorenie všetkých okien definovanej v triede Auto
 obj3.otvorOkna();
 ```
 
