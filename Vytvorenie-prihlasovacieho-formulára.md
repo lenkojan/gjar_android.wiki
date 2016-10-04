@@ -1,5 +1,5 @@
-## Vytvorenie aplikácie formulara
-Podľa [návodu na vytvorenie aplikácie v android studiu](https://github.com/lenkojan/gjar_android/wiki/Prvy-projekt) vytvoríme aplikáciu nasledujúcimi parametrami :
+## Vytvorenie aplikácie formulára
+Podľa [návodu na vytvorenie aplikácie v android studiu](https://github.com/lenkojan/gjar_android/wiki/Prvy-projekt) vytvoríme aplikáciu s nasledujúcimi parametrami :
 * Application name : LoginFormApp
 * Company domain : gjar_po.sk
 * Minimum SDK : API 15
@@ -9,7 +9,7 @@ V okne výberu šablóny vyberieme "Empty activity"."Activity Name" zadáme Logi
 Obrázok [gjar.png](https://github.com/lenkojan/gjar_android/blob/master/resources/gjar.png) skopírujeme do zložky [appRootDirectory]\app\src\main\res\drawable kde appRootDirectory je adresár našej aplikácie.
 
 ## Editácia activity_login.xml
-Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód následným
+Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód nasledujúcim:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -24,7 +24,7 @@ Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text
     
 </RelativeLayout>
 ```
-RelativeLayout je obaľujúci element ktorý zapúzdruje(drží pokope) iné elementy v nom obsiahnuté. Zároveň určuje aj ich relatívnu polohu k iným elementom. Blyzšie info k RelativeLayout najdete [tu](https://developer.android.com/guide/topics/ui/layout/relative.html).
+RelativeLayout je obaľujúci element ktorý zapuzdrí (drží pokope) iné elementy v ňom obsiahnuté. Zároveň určuje aj ich relatívnu polohu k iným elementom. Blizšie info k RelativeLayout nájdete [tu](https://developer.android.com/guide/topics/ui/layout/relative.html).
 
 V rámci nášho RelativeLayout elementu zadefinujeme najprv obrázok
 ```xml
@@ -128,12 +128,12 @@ Výsledný zdrojový kód je uvedený nižšie
         android:text="@string/login" />
 </RelativeLayout>
 ```
-Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako uvedenú nižšie
+Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako je uvedená nižšie
 
 ![Login activity xml](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/login_xml.png)
 
 ## Editácia LoginActivity
-Pomocou panela Project(Alt+1) vyberieme LoginActivity a nahradíme zdrojový kód následným
+Pomocou panela Project(Alt+1) vyberieme LoginActivity a nahradíme zdrojový kód nasledujúcim:
 ```java
 package sk.gjar_po.loginformapp;
 
@@ -198,16 +198,16 @@ public class LoginActivity extends AppCompatActivity {
 ```
 
 ## Vytvorenie novej aktivity (obrazovky)
-Podľa nižšie uvedeneho obrázka vytvorýme novú aktivitu pomocou šablóny "Empty activity".
+Podľa nižšie uvedeného obrázka vytvoríme novú aktivitu pomocou šablóny "Empty activity".
 
 ![Success activity](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/new_activity.png)
 
-Nasledne nastavíme "Activity name" na SuccessActivity. Automaticky by "Layout Name" malo byť nastavené na activity_success.xml. Ak nie, vyplníme podľa nižšie uvedeného screenshotu.
+Následne nastavíme "Activity name" na SuccessActivity. Automaticky by "Layout Name" malo byť nastavené na activity_success.xml. Ak nie, vyplníme podľa nižšie uvedeného screenshotu.
 
 ![Success activity 2](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/new_activity_2.png)
 
 ## Editácia activity_success.xml
-Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód následným
+Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód naseledujúcim:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -262,12 +262,12 @@ Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text
         />
 </RelativeLayout>
 ```
-Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako uvedenú nižšie
+Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako je uvedená nižšie
 
 ![Success activity xml](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/success_xml.png)
 
 ## Editácia SuccessActivity
-Pomocou panela Project(Alt+1) vyberieme SuccessActivity a nahradíme zdrojový kód následným
+Pomocou panela Project(Alt+1) vyberieme SuccessActivity a nahradíme zdrojový kód nasledujúcim:
 ```java
 package sk.gjar_po.loginformapp;
 
