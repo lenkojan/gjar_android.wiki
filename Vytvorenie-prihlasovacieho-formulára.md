@@ -207,7 +207,7 @@ Následne nastavíme "Activity name" na SuccessActivity. Automaticky by "Layout 
 ![Success activity 2](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/new_activity_2.png)
 
 ## Editácia activity_success.xml
-Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód naseledujúcim:
+Pomocou panela Project(Alt+1) vyberieme activity_success.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód naseledujúcim:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
