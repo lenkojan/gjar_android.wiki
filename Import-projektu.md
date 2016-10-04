@@ -1,5 +1,5 @@
 ## Stiahnutie zdrojov z Github
-* Vybratie klonovania pomocou [SmartGit-u](http://www.syntevo.com/smartgit/)
+* Výber klonovania pomocou [SmartGit-u](http://www.syntevo.com/smartgit/)
 
 ![Smartgit 1](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/import/smartgit_1.png)
 
@@ -24,7 +24,7 @@
 
 ![Import project](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/first_project/screen1.png)
 
-* Pomocou dialogu najdeme projekt, ktorý chceme importovať
+* Pomocou dialógu nájdeme projekt, ktorý chceme importovať
 
 ![Import project 2](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/import/import2.png)
 
