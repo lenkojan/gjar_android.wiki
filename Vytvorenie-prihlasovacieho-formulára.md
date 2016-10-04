@@ -46,9 +46,8 @@ a následne 2 editačné textové polia
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/image"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:hint="@string/activity_success_login"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:maxLines="1" />
 
     <EditText
@@ -56,22 +55,21 @@ a následne 2 editačné textové polia
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/login"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:hint="@string/activity_success_password"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:inputType="textPassword"
         android:maxLines="1" />
 ```
 a tlačidlo
 ```xml
- <Button
+  <Button
         android:id="@+id/button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/password"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:text="@string/login" />
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
+        android:text="Login" />
 ```
 Výsledný zdrojový kód je uvedený nižšie
 ```xml
@@ -183,16 +181,7 @@ public class LoginActivity extends AppCompatActivity {
 
     // metoda na odoslanie dat obrazovke SuccessActivity
     private void dispatchSuccessIntent(String login, String password) {
-        // vytvorenie systemoveho volania
-        Intent intent = new Intent(this, SuccessActivity.class);
-        // vytvorenie a naplnenie objektu na prenos dat
-        Bundle b = new Bundle();
-        b.putString(SuccessActivity.ARG_LOGIN, login);
-        b.putString(SuccessActivity.ARG_PASSWORD, password);
-        // priradenie dat systemovemu volaniu
-        intent.putExtras(b);
-        // odoslanie systemoveho volania
-        startActivity(intent);
+        
     }
 }
 ```
