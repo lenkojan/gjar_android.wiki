@@ -132,3 +132,185 @@ Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako u
 
 ![Login activity xml](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/login_xml.png)
 
+## Editácia LoginActivity
+Pomocou panela Project(Alt+1) vyberieme LoginActivity a nahradíme zdrojový kód následným
+```java
+package sk.gjar_po.loginformapp;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+
+// definicia triedy pre LoginActivity
+public class LoginActivity extends AppCompatActivity {
+
+    // odkaz na editacne pole na zadanie prihlasovacieho mena
+    EditText mLoginEditText;
+    // odkaz na editacne pole na zadanie hesla
+    EditText mPasswordEditText;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // nastavenie uzivatelskeho rozhrania definovaneho v activity_login.xml
+        setContentView(R.layout.activity_login);
+        // nastavenia odkazov na editacne polia pre login a password
+        mLoginEditText = (EditText) findViewById(R.id.login);
+        mPasswordEditText = (EditText) findViewById(R.id.password);
+        // definicia akcie volanej pri stlaceni tlacidla s priradenym Id button
+        findViewById(R.id.button).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // ziskanie textu z editacneho pola pre login
+                String login = mLoginEditText.getText().toString();
+                // ziskanie textu z editacneho pola pre password
+                String password = mPasswordEditText.getText().toString();
+                // overenie ci login a password boli vyplnene
+                if ("".equals(login) && "".equals(password)) {
+                    // ak ano tak zavolaj metodu dispatchSuccessIntent s vyplnenym login a password
+                    dispatchSuccessIntent(login, password);
+                } else {
+                    // ak nie tak zobraz hlasku
+                    Toast.makeText(LoginActivity.this, "Please provide a login and password", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+    }
+
+    // metoda na odoslanie dat obrazovke SuccessActivity
+    private void dispatchSuccessIntent(String login, String password) {
+        // vytvorenie systemoveho volania
+        Intent intent = new Intent(this, SuccessActivity.class);
+        // vytvorenie a naplnenie objektu na prenos dat
+        Bundle b = new Bundle();
+        b.putString(SuccessActivity.ARG_LOGIN, login);
+        b.putString(SuccessActivity.ARG_PASSWORD, password);
+        // priradenie dat systemovemu volaniu
+        intent.putExtras(b);
+        // odoslanie systemoveho volania
+        startActivity(intent);
+    }
+}
+```
+
+## Vytvorenie novej aktivity (obrazovky)
+Podľa nižšie uvedeneho obrázka vytvorýme novú aktivitu pomocou šablóny "Empty activity".
+
+![Success activity](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/new_activity.png)
+
+Nasledne nastavíme "Activity name" na SuccessActivity. Automaticky by "Layout Name" malo byť nastavené na activity_success.xml. Ak nie, vyplníme podľa nižšie uvedeného screenshotu.
+
+![Success activity 2](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/new_activity_2.png)
+
+## Editácia activity_success.xml
+Pomocou panela Project(Alt+1) vyberieme activity_login.xml. Prepneme sa na "Text" záložku a nahradíme zdrojový kód následným
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="sk.gjar_po.loginformapp.LoginActivity">
+
+    <TextView
+        android:id="@+id/title_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:text="@string/activity_success_text" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBaseline="@+id/login"
+        android:layout_marginRight="10dp"
+        android:layout_toLeftOf="@+id/login"
+        android:text="@string/activity_success_login" />
+
+    <EditText
+        android:id="@+id/login"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_below="@+id/title_text"
+        android:layout_marginRight="10dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBaseline="@+id/password"
+        android:layout_marginRight="10dp"
+        android:layout_toLeftOf="@+id/password"
+        android:text="@string/activity_success_password" />
+
+    <EditText
+        android:id="@+id/password"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_below="@+id/login"
+        android:layout_marginRight="10dp"
+        />
+</RelativeLayout>
+```
+Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako uvedenú nižšie
+
+![Success activity xml](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/login_project/success_xml.png)
+
+## Editácia SuccessActivity
+Pomocou panela Project(Alt+1) vyberieme SuccessActivity a nahradíme zdrojový kód následným
+```java
+package sk.gjar_po.loginformapp;
+
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.widget.EditText;
+
+// definicia triedy pre SuccessActivity
+public class SuccessActivity extends AppCompatActivity {
+
+    public static final String ARG_LOGIN = "login";
+    public static final String ARG_PASSWORD = "password";
+
+    // odkaz na zobrazovacie pole na zobrazenie prihlasovacieho mena
+    EditText mLoginTextView;
+    // odkaz na zobrazovacie pole na zobrazenie prihlasovacieho hesla
+    EditText mPasswordTextView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // nastavenie uzivatelskeho rozhrania definovaneho v activity_success.xml
+        setContentView(R.layout.activity_success);
+        // nastavenia odkazu na zobrazenie pola pre login
+        mLoginTextView = (EditText) findViewById(R.id.login);
+        // znefunkcnenie editacnej funkcionality
+        mLoginTextView.setKeyListener(null);
+        // nastavenia odkazu na zobrazenie pola pre login
+        mPasswordTextView = (EditText) findViewById(R.id.password);
+        // znefunkcnenie editacnej funkcionality
+        mPasswordTextView.setKeyListener(null);
+        // zistenie ci boli poslane data cez systemove volanie
+        if (getIntent().getExtras() != null) {
+            // zistenie ci bol poslany login a nastavenie poslanej hodnoty do widgetu mLoginTextView
+            if (getIntent().getExtras().containsKey(ARG_LOGIN)) {
+                mLoginTextView.setText(getIntent().getExtras().getString(ARG_LOGIN));
+            }
+            // zistenie ci bolp poslane heslo a nastavenie poslanej hodnoty do widgetu mPasswordTextView
+            if (getIntent().getExtras().containsKey(ARG_PASSWORD)) {
+                mPasswordTextView.setText(getIntent().getExtras().getString(ARG_PASSWORD));
+            }
+        }
+    }
+
+}
+```
