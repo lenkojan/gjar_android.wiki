@@ -34,8 +34,8 @@ V rámci nášho RelativeLayout elementu zadefinujeme najprv obrázok
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:layout_marginBottom="10dp"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:adjustViewBounds="true"
         android:src="@drawable/gjar" />
 ```
@@ -90,8 +90,8 @@ Výsledný zdrojový kód je uvedený nižšie
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:layout_marginBottom="10dp"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:adjustViewBounds="true"
         android:src="@drawable/gjar" />
 
@@ -100,9 +100,8 @@ Výsledný zdrojový kód je uvedený nižšie
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/image"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:hint="@string/activity_success_login"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:maxLines="1" />
 
     <EditText
@@ -110,9 +109,8 @@ Výsledný zdrojový kód je uvedený nižšie
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/login"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:hint="@string/activity_success_password"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
         android:inputType="textPassword"
         android:maxLines="1" />
 
@@ -121,9 +119,9 @@ Výsledný zdrojový kód je uvedený nižšie
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/password"
-        android:layout_marginLeft="@dimen/side_margin"
-        android:layout_marginRight="@dimen/side_margin"
-        android:text="@string/login" />
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="60dp"
+        android:text="Login" />
 </RelativeLayout>
 ```
 Pri prepnutí na "Design" záložku by sme mali vidieť podobnú obrazovku ako je uvedená nižšie
@@ -215,7 +213,7 @@ Pomocou panela Project(Alt+1) vyberieme activity_success.xml. Prepneme sa na "Te
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="20dp"
-        android:text="@string/activity_success_text" />
+        android:text="Your login data are" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -223,7 +221,7 @@ Pomocou panela Project(Alt+1) vyberieme activity_success.xml. Prepneme sa na "Te
         android:layout_alignBaseline="@+id/login"
         android:layout_marginRight="10dp"
         android:layout_toLeftOf="@+id/login"
-        android:text="@string/activity_success_login" />
+        android:text="Login : " />
 
     <EditText
         android:id="@+id/login"
@@ -239,7 +237,7 @@ Pomocou panela Project(Alt+1) vyberieme activity_success.xml. Prepneme sa na "Te
         android:layout_alignBaseline="@+id/password"
         android:layout_marginRight="10dp"
         android:layout_toLeftOf="@+id/password"
-        android:text="@string/activity_success_password" />
+        android:text="Password : " />
 
     <EditText
         android:id="@+id/password"
@@ -302,4 +300,23 @@ public class SuccessActivity extends AppCompatActivity {
     }
 
 }
+```
+## Implementácia metódy dispatchSuccessIntent
+
+V triede LoginActivity naimplmenetujeme metódu dispatchSuccessIntent
+
+```java
+// metoda na odoslanie dat obrazovke SuccessActivity
+    private void dispatchSuccessIntent(String login, String password) {
+        // vytvorenie systemoveho volania
+        Intent intent = new Intent(this, SuccessActivity.class);
+        // vytvorenie a naplnenie objektu na prenos dat
+        Bundle b = new Bundle();
+        b.putString(SuccessActivity.ARG_LOGIN, login);
+        b.putString(SuccessActivity.ARG_PASSWORD, password);
+        // priradenie dat systemovemu volaniu
+        intent.putExtras(b);
+        // odoslanie systemoveho volania
+        startActivity(intent);
+    }
 ```
