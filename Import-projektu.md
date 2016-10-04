@@ -1,9 +1,9 @@
 ## Stiahnutie zdrojov z Github
-* Vybratie klonovania pomocou SmartGit-u
+* Vybratie klonovania pomocou [SmartGit-u](http://www.syntevo.com/smartgit/)
 
 ![Smartgit 1](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/import/smartgit_1.png)
 
-* Získanie url adresy k zdrojom zo stránky Github cez prehliadač
+* Získanie url adresy k zdrojom zo stránky [Gjar android](https://github.com/lenkojan/gjar_android) cez prehliadač
 
 ![Smartgit 2](https://github.com/lenkojan/gjar_android/blob/master/resources/screens/import/smartgit_2.png)
 
