@@ -165,7 +165,7 @@ public class LoginActivity extends AppCompatActivity {
                 // ziskanie textu z editacneho pola pre password
                 String password = mPasswordEditText.getText().toString();
                 // overenie ci login a password boli vyplnene
-                if ("".equals(login) && "".equals(password)) {
+                if (!"".equals(login) && !"".equals(password)) {
                     // ak ano tak zavolaj metodu dispatchSuccessIntent s vyplnenym login a password
                     dispatchSuccessIntent(login, password);
                 } else {
