@@ -75,10 +75,10 @@ public class ViacDveroveAuto extends Auto{
    public boolean mLavePridavneOkno;
    public boolean mPravePridavneOkno;
 
-   // Definícia metódy na otvorenie všetkých okien pomocou podedenych metod
+   // Definícia metódy na otvorenie všetkých okien pomocou podedených metód
    @Override
    public void otvorOkna(){
-      // Zavolanie podedenej metody
+      // Zavolanie podedenej metódy
       super.otvorOkna();
       // Zavolanie nových metód
       otvorLavePridavneOkno();
