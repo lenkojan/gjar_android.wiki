@@ -42,7 +42,7 @@ public class Auto{
    }
 ```
 ## Dedičnosť
-Dedičnosť je jednou zo základných vlastností OOP. Uplat\uje sa pri vytváraní tried na základe iných, už definovaných tried. Umož\uje znovupoužitie už napísanej funkčnosti v rámci iných tried, takzvaných detí (child classes). 
+Dedičnosť je jednou zo základných vlastností OOP. Uplatňuje sa pri vytváraní tried na základe iných, už definovaných tried. Umožňuje znovupoužitie už napísanej funkčnosti v rámci iných tried, takzvaných detí (child classes). 
 Ako príklad uvediem triedu PolicajneAuto, ktoré bude dediť funkčnosť po triede Auto.
 ```java
 // Trieda PolicajneAuto
@@ -67,6 +67,35 @@ obj3.zmenStavSireny(true);
 obj3.otvorOkna();
 ```
 
+## Polymorfizmus
+Ďalšou zo sákladných vlastností OOP je polymorfizmus. Predchádzajúca vlastnosť, dedičnosť ná umožnuje znovupoužitie funkcionality. Polymorfizmus nám umožnuje upravenie funkcionality rodiičovskej triedy. Príkladom je ak chceme vytvoriť triedu dedením inej triedy aby sme mohli využiť už existujúcu funkcionalitu ale zároveň chceme aby naša novovytvorená trieda reagovala v istych situáciach odlišne od rodičovskej triedy. Na ilustráciu uvádzam triedu ViacDveroveAuto ktorá dedi funkcionalitu po vyššie uvedenej triede Auto.
+```java
+public class ViacDveroveAuto extends Auto{
+   // Definícia dátových členov
+   public boolean mLavePridavneOkno;
+   public boolean mPravePridavneOkno;
+
+   // Definícia metódy na otvorenie všetkých okien pomocou podedenych metod
+   @Override
+   public void otvorOkna(){
+      // Zavolanie podedenej metody
+      super.otvorOkna();
+      // Zavolanie nových metód
+      otvorLavePridavneOkno();
+      otvorPravePridavneOkno();
+   }
+
+   // Definícia metódy na otvorenie ľavého prídavného okna
+   public void otvorLavePridavneOkno(){
+      mLavePridavneOkno = true;
+   }
+
+   // Definícia metódy na otvorenie pravého prídavného okna
+   public void otvorPravePridavneOkno(){
+      mPravePridavneOkno = true;
+   }
+}
+```
 
 
 
