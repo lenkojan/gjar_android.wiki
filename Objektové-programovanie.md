@@ -68,7 +68,7 @@ obj3.otvorOkna();
 ```
 
 ## Polymorfizmus
-Ďalšou zo sákladných vlastností OOP je polymorfizmus. Predchádzajúca vlastnosť, dedičnosť ná umožnuje znovupoužitie funkcionality. Polymorfizmus nám umožnuje upravenie funkcionality rodiičovskej triedy. Príkladom je ak chceme vytvoriť triedu dedením inej triedy aby sme mohli využiť už existujúcu funkcionalitu ale zároveň chceme aby naša novovytvorená trieda reagovala v istych situáciach odlišne od rodičovskej triedy. Na ilustráciu uvádzam triedu ViacDveroveAuto ktorá dedi funkcionalitu po vyššie uvedenej triede Auto.
+Ďalšou zo základných vlastností OOP je polymorfizmus. Predchádzajúca vlastnosť, dedičnosť nám umožňuje znovu použitie funkcionality. Polymorfizmus nám umožňuje upravenie funkcionality rodičovskej triedy. Príkladom je ak chceme vytvoriť triedu dedením inej triedy aby sme mohli využiť už existujúcu funkcionalitu ale zároveň chceme aby naša novovytvorená trieda reagovala v istých situáciách odlišne od rodičovskej triedy. Na ilustráciu uvádzam triedu ViacDveroveAuto ktorá dedí funkcionalitu po vyššie uvedenej triede Auto.
 ```java
 public class ViacDveroveAuto extends Auto{
    // Definícia dátových členov
