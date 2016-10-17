@@ -98,7 +98,8 @@ public class ViacDveroveAuto extends Auto{
 ```
 
 ## Konštruktor
->Je to metoda, ktoru ma kazda trieda. Od ostatnych metod sa lisi tym, ze ma take iste meno ako je meno triedy. Vola sa pri vytvoreni instancie triedy. V pripade, ze nevytvorime konstruktor my, bude vytvoreny implicitny konstruktor interpreterom jazyka. Takyto konstruktor je velmi primitivny a vacsinou nesplna nase poziadavky, preto je potrebne vytvorit iny, ktory by dokazal spracovat, napriklad, vstupne (inicializacne) argumenty.
+>Je to metoda, ktoru ma kazda trieda. Od ostatnych metod sa lisi tym, ze ma take iste meno ako je meno triedy. Vola sa pri vytvoreni instancie triedy. 
+>V pripade, ze nevytvorime konstruktor my, bude vytvoreny implicitny konstruktor interpreterom jazyka. Takyto konstruktor je velmi primitivny a vacsinou nesplna nase poziadavky, preto je potrebne vytvorit iny, ktory by dokazal spracovat, napriklad, vstupne (inicializacne) argumenty.
 
 Ivan Kapustik - [Java na fiit](http://www2.fiit.stuba.sk/~kapustik/JAVA/jazyk/trieda.html)
 
