@@ -105,7 +105,7 @@ public class ViacDveroveAuto extends Auto{
 Ivan Kapustik - [Java na fiit](http://www2.fiit.stuba.sk/~kapustik/JAVA/jazyk/trieda.html)
 
 ## Abstrakcia
-Niekedy vieme čo objekt má robiť, nevieme však ako to má urobiť. Prípadne to chceme definovať inokedy alebo to chceme nechať na niekoho iného. Prvý príklad ukazuje ako vytvoriť triedu Auto, ktorej konštruktor vyžaduje ako parameter objekt triedy BenzinovyMotor. Táto trieda Auto môže pri volaniach ale využívať len objekt reprezentujúci funkčnosť benzínového motora.
+Niekedy vieme, čo objekt má robiť, nevieme však, ako to má urobiť. Prípadne to chceme definovať inokedy alebo to chceme nechať na niekoho iného. Prvý príklad ukazuje, ako vytvoriť triedu Auto, ktorej konštruktor vyžaduje ako parameter objekt triedy BenzinovyMotor. Táto trieda Auto môže pri volaniach ale využívať len objekt reprezentujúci funkčnosť benzínového motora.
 
 ```java
 public class BenzinovyMotor{
@@ -130,7 +130,7 @@ public interface Motor{
    public void nastartuj();
 }
 ```
-Následne nášmu objektu Auto zadefinujeme, že bude mať motor, ktorý bude mať k dispozícii funkcionalitu Motor. Tým môžeme túto funkcionalitu použiť v metóde nastartuj() bez toho aby sme vedeli ako je bližšie určená.
+Následne nášmu objektu Auto zadefinujeme, že bude mať motor, ktorý bude mať k dispozícii funkcionalitu Motor. Tým môžeme túto funkcionalitu použiť v metóde nastartuj() bez toho, aby sme vedeli ako je bližšie určená.
 ```java
 public class Auto{
    private Motor mMotor;
@@ -159,14 +159,14 @@ public class NaftovyMotor implements Motor{
    }
 }
 ```
-Tým, že triedy BenzinovyMotor a NaftovyMotor implementujú funkcionalitu Motor môžeme ich použiť ako vstupné parametre konštruktora triedy auto.
+Tým, že triedy BenzinovyMotor a NaftovyMotor implementujú funkcionalitu Motor, môžeme ich použiť ako vstupné parametre konštruktora triedy auto.
 ```java
 Auto a1 = new Auto(new BenzinovyMotor());
 a1.nastartuj();
 Auto a2 = new Auto(new NaftovyMotor());
 a2.nastartuj();
 ```
-Predchádzajúce riadky ukazujú ako vytvoriť objekt a1, ktorý ako motor využíva BenzinovyMotor a objekt a2, ktorý využíva NaftovyMotor. Funkcionalita vykonaná volaním .nastartuj() je v tomto príklade zásadne odlišná a závislá od triedy objektu, ktorý je použitý ako parameter konštruktora.
+Predchádzajúce riadky ukazujú, ako vytvoriť objekt a1, ktorý ako motor využíva BenzinovyMotor, a objekt a2, ktorý využíva NaftovyMotor. Funkcionalita vykonaná volaním .nastartuj() je v tomto príklade zásadne odlišná a závislá od triedy objektu, ktorý je použitý ako parameter konštruktora.
 
 
 
